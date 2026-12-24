@@ -1,12 +1,16 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { describe, expect, it } from 'vitest';
 import { APP_NAME } from './config';
+import { loadMatchedRoutes } from './load-matched-routes';
 import { createRoutes } from './routes';
 
-function renderAt(path: string) {
-  const router = createMemoryRouter(createRoutes(), { initialEntries: [path] });
+/** Loads the page module first, as the client entry does. */
+async function renderAt(path: string) {
+  const routes = createRoutes();
+  await loadMatchedRoutes(routes, path);
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(<RouterProvider router={router} />);
 }
 
@@ -19,15 +23,16 @@ describe('routes', () => {
     ['/privacy', 'Privacy & Safety'],
     ['/nope', 'Page not found'],
   ])('%s shows its heading and title', async (path, heading) => {
-    renderAt(path);
+    await renderAt(path);
     expect(
       await screen.findByRole('heading', { level: 1, name: heading }),
     ).toBeInTheDocument();
-    expect(document.title).toBe(`${heading} | ${APP_NAME}`);
+    // The title is set in an effect, which can run after the heading appears.
+    await waitFor(() => expect(document.title).toBe(`${heading} | ${APP_NAME}`));
   });
 
   it('has the agreed navigation and footer links', async () => {
-    renderAt('/');
+    await renderAt('/');
     const nav = await screen.findByRole('navigation', { name: 'Main' });
     const links = [...nav.querySelectorAll('a')].map((link) => [
       link.textContent,
@@ -47,14 +52,16 @@ describe('routes', () => {
   });
 
   it('moves focus to the heading after navigation, not on first load', async () => {
-    renderAt('/');
+    await renderAt('/');
     await screen.findByRole('heading', { level: 1, name: 'Learn' });
     expect(document.body).toHaveFocus();
 
     fireEvent.click(screen.getByRole('link', { name: 'Printables' }));
 
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Printables' }),
-    ).toHaveFocus();
+    const printables = await screen.findByRole('heading', {
+      level: 1,
+      name: 'Printables',
+    });
+    await waitFor(() => expect(printables).toHaveFocus());
   });
 });

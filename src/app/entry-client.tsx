@@ -10,7 +10,14 @@ import { createRoutes } from './routes';
 async function start(container: HTMLElement): Promise<void> {
   const routes = createRoutes();
   const { pathname } = window.location;
-  await loadMatchedRoutes(routes, pathname);
+  const isPrerendered = container.dataset.prerendered === normalizePath(pathname);
+  try {
+    await loadMatchedRoutes(routes, pathname);
+  } catch (error) {
+    // Keep the readable pre-rendered page. Without one, carry on so that the
+    // router retries and shows its error page.
+    if (isPrerendered) throw error;
+  }
 
   const app = (
     <StrictMode>
@@ -20,7 +27,7 @@ async function start(container: HTMLElement): Promise<void> {
 
   // Hydrate only HTML that was pre-rendered for this URL. The dev server and the
   // 404.html fallback have no such HTML, so they render from scratch.
-  if (container.dataset.prerendered === normalizePath(pathname)) {
+  if (isPrerendered) {
     hydrateRoot(container, app);
   } else {
     container.replaceChildren();
