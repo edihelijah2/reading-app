@@ -1,0 +1,8 @@
+dist
+dist-ssr
+coverage
+playwright-report
+test-results
+blob-report
+package-lock.json
+docs/BUILD_PLAN.md

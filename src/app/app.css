@@ -1,0 +1,27 @@
+/* Minimal placeholder styles. The visual design is task 0.4. */
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.primary-link {
+  font-weight: 700;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  position: static;
+}
