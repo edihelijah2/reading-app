@@ -1,0 +1,29 @@
+{
+  "id": "test-fluency-1",
+  "stage": "reading-fluency",
+  "order": 1,
+  "title": "Test fluency",
+  "newSoundIds": [],
+  "reviewSoundIds": [],
+  "newIrregularWordIds": [],
+  "activities": [
+    {
+      "id": "passage",
+      "type": "read-along",
+      "instruction": {
+        "text": "Test: read along.",
+        "audioId": "say-read"
+      },
+      "title": "Test passage",
+      "pages": [
+        {
+          "text": "Make the mat, Tam!",
+          "audioId": "page-1",
+          "wordIds": ["make", "the", "mat", "tam"],
+          "pictureId": "tam"
+        }
+      ],
+      "suggestedReadings": 3
+    }
+  ]
+}

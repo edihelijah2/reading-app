@@ -1,0 +1,28 @@
+{
+  "id": "test-book-1",
+  "stage": "decodable-books",
+  "order": 1,
+  "title": "Test book",
+  "newSoundIds": [],
+  "reviewSoundIds": [],
+  "newIrregularWordIds": [],
+  "activities": [
+    {
+      "id": "book",
+      "type": "book-reader",
+      "instruction": {
+        "text": "Test: read along.",
+        "audioId": "say-read"
+      },
+      "title": "Test book",
+      "pages": [
+        {
+          "text": "Make the mat, Tam!",
+          "audioId": "page-1",
+          "wordIds": ["make", "the", "mat", "tam"],
+          "pictureId": "tam"
+        }
+      ]
+    }
+  ]
+}

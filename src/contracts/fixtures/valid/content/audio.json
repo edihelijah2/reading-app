@@ -1,0 +1,90 @@
+[
+  {
+    "id": "sound-m",
+    "kind": "phoneme",
+    "transcript": "Test sound m",
+    "status": "recorded",
+    "source": {
+      "type": "file",
+      "path": "audio/test-m.mp3"
+    }
+  },
+  {
+    "id": "sound-short-a",
+    "kind": "phoneme",
+    "transcript": "Test sound short a",
+    "status": "recorded",
+    "source": {
+      "type": "sprite",
+      "path": "audio/test-sprite.mp3",
+      "startMs": 0,
+      "durationMs": 400
+    }
+  },
+  {
+    "id": "sound-t",
+    "kind": "phoneme",
+    "transcript": "Test sound t",
+    "status": "placeholder"
+  },
+  {
+    "id": "sound-k",
+    "kind": "phoneme",
+    "transcript": "Test sound k",
+    "status": "placeholder"
+  },
+  {
+    "id": "sound-long-a",
+    "kind": "phoneme",
+    "transcript": "Test sound long a",
+    "status": "placeholder"
+  },
+  {
+    "id": "word-mat",
+    "kind": "word",
+    "transcript": "mat",
+    "status": "placeholder"
+  },
+  {
+    "id": "word-make",
+    "kind": "word",
+    "transcript": "make",
+    "status": "placeholder"
+  },
+  {
+    "id": "say-match",
+    "kind": "instruction",
+    "transcript": "Test: pick the match.",
+    "status": "placeholder"
+  },
+  {
+    "id": "say-blend",
+    "kind": "instruction",
+    "transcript": "Test: slide to blend.",
+    "status": "placeholder"
+  },
+  {
+    "id": "say-build",
+    "kind": "instruction",
+    "transcript": "Test: build the word.",
+    "status": "placeholder"
+  },
+  {
+    "id": "say-read",
+    "kind": "instruction",
+    "transcript": "Test: read along.",
+    "status": "placeholder"
+  },
+  {
+    "id": "page-1",
+    "kind": "sentence",
+    "transcript": "Make the mat, Tam!",
+    "status": "placeholder"
+  },
+  {
+    "id": "well-done",
+    "kind": "feedback",
+    "transcript": "Test: well done.",
+    "status": "placeholder"
+  }
+]

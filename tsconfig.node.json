@@ -11,6 +11,8 @@
     "playwright.config.ts",
     "scripts",
     "e2e",
-    "src/app/config.ts"
-  ]
+    "src/app/config.ts",
+    "src/contracts"
+  ],
+  "exclude": ["src/contracts/**/*.test.ts"]
 }

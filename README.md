@@ -10,18 +10,19 @@ The product name is not decided. The placeholder lives only in `src/app/config.t
 
 Needs Node 22 (see `.nvmrc`). Install with `npm ci`.
 
-| Command                | What it does                                                |
-| ---------------------- | ----------------------------------------------------------- |
-| `npm run dev`          | Development server (no pre-rendering)                       |
-| `npm run build`        | Build to `dist/` and pre-render the fixed routes            |
-| `npm run preview`      | Serve `dist/` like a static host (port 4173, or `PORT`)     |
-| `npm run typecheck`    | TypeScript checks                                           |
-| `npm run lint`         | ESLint                                                      |
-| `npm run format`       | Format with Prettier (`format:check` only checks)           |
-| `npm run test`         | Unit tests (Vitest)                                         |
-| `npm run check`        | Typecheck, lint, format check and unit tests                |
-| `npm run test:e2e`     | Build, then end-to-end tests in Chromium                    |
-| `npm run test:e2e:all` | The same in Chromium, Firefox and WebKit (CI runs this one) |
+| Command                    | What it does                                                                           |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`              | Development server (no pre-rendering)                                                  |
+| `npm run build`            | Build to `dist/` and pre-render the fixed routes                                       |
+| `npm run preview`          | Serve `dist/` like a static host (port 4173, or `PORT`)                                |
+| `npm run typecheck`        | TypeScript checks                                                                      |
+| `npm run lint`             | ESLint                                                                                 |
+| `npm run format`           | Format with Prettier (`format:check` only checks)                                      |
+| `npm run test`             | Unit tests (Vitest)                                                                    |
+| `npm run validate:content` | Check `content/` ([format](src/contracts/README.md)); also part of `build` and `check` |
+| `npm run check`            | Typecheck, lint, format check, content check and unit tests                            |
+| `npm run test:e2e`         | Build, then end-to-end tests in Chromium                                               |
+| `npm run test:e2e:all`     | The same in Chromium, Firefox and WebKit (CI runs this one)                            |
 
 The end-to-end tests need Playwright's browsers (`npx playwright install`), unless
 your environment already provides them. `@playwright/test` is pinned so that it

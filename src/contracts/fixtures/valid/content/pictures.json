@@ -1,0 +1,15 @@
+[
+  {
+    "id": "mat",
+    "alt": "Test picture of a mat",
+    "status": "ready",
+    "path": "art/test-mat.png",
+    "width": 320,
+    "height": 240
+  },
+  {
+    "id": "tam",
+    "alt": "Test picture of Tam",
+    "status": "placeholder"
+  }
+]

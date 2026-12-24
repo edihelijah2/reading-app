@@ -1,6 +1,12 @@
 # Build plan: single-child phonics web app
 
-Status: **approved. Phase 0 in progress.**
+Status: **approved. Phase 0 paused.**
+
+- 0.1 done, CI passing in Chromium, Firefox and WebKit.
+- 0.2 draft saved. Still to do: finish, prove invalid content fails the build, review.
+- 0.3 and 0.4 not started. They follow 0.2.
+- Before launch: `/lesson/*` must return 200, not 404 (pre-render the lesson ids or add a host rewrite).
+
 Repository: `edihelijah2/reading-app`
 
 ## 1. Decisions you have made

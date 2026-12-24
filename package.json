@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/app/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "npm run validate:content && vite build && vite build --ssr src/app/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
     "preview": "node scripts/preview.mjs",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
     "lint": "eslint . --max-warnings 0",
@@ -17,7 +18,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test --project=chromium",
     "test:e2e:all": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run validate:content && npm run test"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -44,6 +45,7 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
     "vite": "8.4.5",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
   }
 }

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "m",
+    "grapheme": "m",
+    "phoneme": "m",
+    "audioId": "sound-m"
+  },
+  {
+    "id": "a",
+    "grapheme": "a",
+    "phoneme": "short-a",
+    "audioId": "sound-short-a"
+  },
+  {
+    "id": "t",
+    "grapheme": "t",
+    "phoneme": "t",
+    "audioId": "sound-t"
+  },
+  {
+    "id": "k",
+    "grapheme": "k",
+    "phoneme": "k",
+    "audioId": "sound-k"
+  },
+  {
+    "id": "a-e",
+    "grapheme": "a_e",
+    "phoneme": "long-a",
+    "audioId": "sound-long-a"
+  }
+]

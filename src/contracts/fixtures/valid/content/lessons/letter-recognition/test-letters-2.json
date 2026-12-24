@@ -1,0 +1,33 @@
+{
+  "id": "test-letters-2",
+  "stage": "letter-recognition",
+  "order": 2,
+  "title": "Test letters 2",
+  "newSoundIds": ["t", "k", "a-e"],
+  "reviewSoundIds": ["m"],
+  "newIrregularWordIds": [],
+  "activities": [
+    {
+      "id": "match-t",
+      "type": "sound-match",
+      "instruction": {
+        "text": "Test: pick the match.",
+        "audioId": "say-match"
+      },
+      "promptAudioId": "sound-t",
+      "choices": [
+        {
+          "id": "first",
+          "kind": "grapheme",
+          "soundId": "t"
+        },
+        {
+          "id": "second",
+          "kind": "grapheme",
+          "soundId": "k"
+        }
+      ],
+      "answerId": "first"
+    }
+  ]
+}

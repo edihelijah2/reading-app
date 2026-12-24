@@ -1,0 +1,45 @@
+{
+  "id": "test-letters-1",
+  "stage": "letter-recognition",
+  "order": 1,
+  "title": "Test letters 1",
+  "newSoundIds": ["m", "a"],
+  "reviewSoundIds": [],
+  "newIrregularWordIds": [],
+  "activities": [
+    {
+      "id": "match-m",
+      "type": "sound-match",
+      "instruction": {
+        "text": "Test: pick the match.",
+        "audioId": "say-match"
+      },
+      "promptAudioId": "sound-m",
+      "choices": [
+        {
+          "id": "first",
+          "kind": "grapheme",
+          "soundId": "m"
+        },
+        {
+          "id": "second",
+          "kind": "grapheme",
+          "soundId": "a",
+          "uppercase": true
+        },
+        {
+          "id": "third",
+          "kind": "picture",
+          "pictureId": "mat"
+        },
+        {
+          "id": "fourth",
+          "kind": "word",
+          "wordId": "tam"
+        }
+      ],
+      "answerId": "first"
+    }
+  ],
+  "printableId": "test-sheet"
+}

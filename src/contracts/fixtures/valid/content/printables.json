@@ -1,0 +1,15 @@
+[
+  {
+    "id": "test-sheet",
+    "stage": "letter-recognition",
+    "title": "Test sheet",
+    "path": "printables/test-sheet.pdf",
+    "byteSize": 22,
+    "thumbnail": {
+      "path": "printables/test-sheet.png",
+      "width": 170,
+      "height": 220,
+      "alt": "Test sheet preview"
+    }
+  }
+]

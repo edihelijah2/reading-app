@@ -1,0 +1,48 @@
+{
+  "id": "test-blending-1",
+  "stage": "blending-decoding",
+  "order": 1,
+  "title": "Test blending",
+  "newSoundIds": [],
+  "reviewSoundIds": ["m", "a", "t"],
+  "newIrregularWordIds": ["the"],
+  "activities": [
+    {
+      "id": "blend-mat",
+      "type": "blending-slider",
+      "instruction": {
+        "text": "Test: slide to blend.",
+        "audioId": "say-blend"
+      },
+      "wordId": "mat",
+      "pictureId": "mat"
+    },
+    {
+      "id": "build-make",
+      "type": "word-building",
+      "instruction": {
+        "text": "Test: build the word.",
+        "audioId": "say-build"
+      },
+      "wordId": "make",
+      "tiles": [
+        {
+          "id": "one",
+          "soundId": "k"
+        },
+        {
+          "id": "two",
+          "soundId": "m"
+        },
+        {
+          "id": "three",
+          "soundId": "a-e"
+        },
+        {
+          "id": "four",
+          "soundId": "t"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "mat",
+    "text": "mat",
+    "kind": "decodable",
+    "soundIds": ["m", "a", "t"],
+    "audioId": "word-mat"
+  },
+  {
+    "id": "make",
+    "text": "make",
+    "kind": "decodable",
+    "soundIds": ["m", "a-e", "k"],
+    "audioId": "word-make"
+  },
+  {
+    "id": "tam",
+    "text": "Tam",
+    "kind": "decodable",
+    "soundIds": ["t", "a", "m"]
+  },
+  {
+    "id": "the",
+    "text": "the",
+    "kind": "irregular"
+  }
+]
