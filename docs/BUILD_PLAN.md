@@ -1,7 +1,7 @@
 # Build plan: single-child phonics web app
 
-Status: **awaiting approval. No application code has been written.**
-Repository: `edihelijah2/reading-app` (empty when this plan was written)
+Status: **approved. Phase 0 in progress.**
+Repository: `edihelijah2/reading-app`
 
 ## 1. Decisions you have made
 
@@ -14,7 +14,6 @@ Repository: `edihelijah2/reading-app` (empty when this plan was written)
 | Progression | All lessons open, next one highlighted | No locking logic. |
 | Telemetry | Event hooks only | Four events fire inside the app and are sent nowhere. |
 | Hosting | Undecided | Portable static build with one host-neutral list of required headers. |
-| This session | Plan only | Building starts when you approve. |
 
 ## 2. Decisions still needed
 
@@ -45,11 +44,11 @@ Phase 0 needs none of these. Each has a recommendation, but none will be applied
 
 ## 4. Agent assignment by difficulty
 
-| Tier | Used for | Model |
-|---|---|---|
-| Hard | Architecture, audio, lesson engine, curriculum, final review | Opus |
-| Medium | Well-specified features with clear acceptance tests | Sonnet |
-| Easy | Mechanical work that scripts can check | Haiku |
+| Tier | Used for |
+|---|---|
+| Hard | Architecture, audio, lesson engine, curriculum, final review |
+| Medium | Well-specified features with clear acceptance tests |
+| Easy | Mechanical work that scripts can check |
 
 Working rules:
 
