@@ -9,11 +9,17 @@ const test = base.extend<{ problems: string[] }>({
       const origin = new URL(baseURL ?? '').origin;
       page.on('console', (message) => {
         if (message.type() !== 'error') return;
-        // A static host answers unlisted URLs with 404.html and status 404. The
-        // browser logs that for the page itself; any other 404 still fails.
-        const isDocument404 =
-          message.location().url === page.url() && message.text().includes('404');
-        if (!isDocument404) problems.push(`console: ${message.text()}`);
+        // Missing files are caught from their responses below, because browsers
+        // disagree on the location they report for this message.
+        if (/Failed to load resource.*\b404\b/.test(message.text())) return;
+        problems.push(`console: ${message.text()}`);
+      });
+      page.on('response', (response) => {
+        // A static host answers unlisted URLs with 404.html and status 404, so only
+        // the page itself may be a 404.
+        if (response.status() === 404 && !response.request().isNavigationRequest()) {
+          problems.push(`missing file: ${response.url()}`);
+        }
       });
       page.on('pageerror', (error) => problems.push(`error: ${error.message}`));
       page.context().on('request', (request) => {
